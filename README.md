@@ -24,6 +24,10 @@
 > **Institution:** S.A. Engineering College (Autonomous), Chennai, Tamil Nadu, India  
 > **Live Demonstrator**: [https://quartzsentry-prototype.vercel.app](https://quartzsentry-prototype.vercel.app)
 
+<p align="center">
+  <img src="docs/quartzsentry-light-preview.png" alt="QUARTZSENTRY light-green theme demonstrator interface" width="100%">
+</p>
+
 ---
 
 > [!CAUTION]
