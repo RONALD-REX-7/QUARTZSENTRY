@@ -37,6 +37,8 @@ import {
   CheckCircle2,
   AlertTriangle,
   AlertOctagon,
+  Sun,
+  Moon,
 } from 'lucide-react';
 
 // ─── Navigation config ───────────────────────────────────────────────────────
@@ -72,8 +74,31 @@ export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [dataDeletionModalOpen, setDataDeletionModalOpen] = useState(false);
   const [accessibilityModalOpen, setAccessibilityModalOpen] = useState(false);
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark') {
+      return 'dark';
+    }
+    return 'light';
+  });
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const { sim, trigger, reset, toggleDemo } = useSimulation();
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => {
+      const next = prev === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem('qs_theme', next);
+      } catch {
+        // ignore
+      }
+      const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+      if (meta) {
+        meta.content = next === 'dark' ? '#0B0E14' : '#F7FAF7';
+      }
+      return next;
+    });
+  }, []);
 
   // Toast notification dispatcher
   const showToast = useCallback((message: string, type: ToastItem['type'] = 'info') => {
@@ -242,6 +267,17 @@ export default function App() {
           </div>
 
           <div className="topbar-actions">
+            <button
+              type="button"
+              className="btn"
+              onClick={toggleTheme}
+              aria-pressed={theme === 'dark'}
+              aria-label={theme === 'dark' ? 'Switch to Light Theme' : 'Switch to Dark Theme'}
+              title={theme === 'dark' ? 'Switch to Light Theme' : 'Switch to Dark Theme'}
+            >
+              {theme === 'dark' ? <Sun size={13} aria-hidden="true" /> : <Moon size={13} aria-hidden="true" />}
+              {theme === 'dark' ? 'Light' : 'Dark'}
+            </button>
             <button
               className="btn"
               onClick={() => {

@@ -138,7 +138,7 @@ export function OverviewView({
             <div className="chart-wrap">
               <ResponsiveContainer width="100%" height={170}>
                 <AreaChart data={tempData} margin={{ top: 4, right: 6, bottom: 0, left: -18 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
                   <XAxis dataKey="i" tick={false} />
                   <YAxis domain={[20, 100]} tick={CHART_AXIS_TICK} />
                   <Tooltip
@@ -283,7 +283,7 @@ export function FusionView({ sim }: { sim: SimulationState }) {
         <div className="chart-wrap">
           <ResponsiveContainer width="100%" height={220}>
             <BarChart data={barData} margin={{ top: 12, right: 16, bottom: 8, left: -16 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
               <XAxis dataKey="name" tick={CHART_AXIS_TICK} />
               <YAxis domain={[0, 1]} tick={CHART_AXIS_TICK} />
               <Tooltip
@@ -352,7 +352,7 @@ export function EISView({ sim }: { sim: SimulationState }) {
   }, [sim.signals.eis_rohm, sim.signals.eis_rct]);
 
   const isAnomalous = sim.state.id > 0;
-  const activeColor = isAnomalous ? '#f97316' : '#6366f1';
+  const activeColor = isAnomalous ? 'var(--state-high-risk)' : 'var(--accent-primary)';
 
   return (
     <div className="view-enter">
@@ -409,17 +409,17 @@ export function EISView({ sim }: { sim: SimulationState }) {
             <div className="chart-wrap">
               <ResponsiveContainer width="100%" height={220}>
                 <LineChart data={nyquistData} margin={{ top: 8, right: 12, bottom: 4, left: -16 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
                   <XAxis
                     dataKey="zReal"
                     domain={[1.5, 'auto']}
                     tick={CHART_AXIS_TICK}
-                    label={{ value: "Z' Real (mΩ)", position: 'insideBottomRight', offset: -4, fill: '#7b8ca0', fontSize: 9 }}
+                    label={{ value: "Z' Real (mΩ)", position: 'insideBottomRight', offset: -4, fill: 'var(--chart-axis)', fontSize: 9 }}
                   />
                   <YAxis
                     domain={[0, 'auto']}
                     tick={CHART_AXIS_TICK}
-                    label={{ value: "-Z'' Imag (mΩ)", angle: -90, position: 'insideLeft', fill: '#7b8ca0', fontSize: 9 }}
+                    label={{ value: "-Z'' Imag (mΩ)", angle: -90, position: 'insideLeft', fill: 'var(--chart-axis)', fontSize: 9 }}
                   />
                   <Tooltip
                     contentStyle={CHART_TOOLTIP_STYLE}
@@ -440,7 +440,7 @@ export function EISView({ sim }: { sim: SimulationState }) {
                     type="monotone"
                     name="Nominal Baseline"
                     dataKey="baselineNegZImag"
-                    stroke="#5b6478"
+                    stroke="var(--chart-ref-line)"
                     strokeDasharray="4 4"
                     strokeWidth={1.5}
                     dot={false}
@@ -460,7 +460,7 @@ export function EISView({ sim }: { sim: SimulationState }) {
             <div className="chart-wrap">
               <ResponsiveContainer width="100%" height={220}>
                 <AreaChart data={eisData} margin={{ top: 8, right: 12, bottom: 4, left: -16 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
                   <XAxis dataKey="i" tick={false} />
                   <YAxis domain={[1, 10]} tick={CHART_AXIS_TICK} />
                   <Tooltip
@@ -513,7 +513,7 @@ export function AcousticView({ sim }: { sim: SimulationState }) {
             <div className="chart-wrap">
               <ResponsiveContainer width="100%" height={210}>
                 <AreaChart data={micData} margin={{ top: 4, right: 6, bottom: 0, left: -18 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
                   <XAxis dataKey="i" tick={false} />
                   <YAxis domain={[0, 1.5]} tick={CHART_AXIS_TICK} />
                   <Tooltip
@@ -590,7 +590,7 @@ export function GasView({ sim }: { sim: SimulationState }) {
             <div className="chart-wrap">
               <ResponsiveContainer width="100%" height={210}>
                 <AreaChart data={gasData} margin={{ top: 4, right: 6, bottom: 0, left: -18 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
                   <XAxis dataKey="i" tick={false} />
                   <YAxis domain={[0, 800]} tick={CHART_AXIS_TICK} />
                   <Tooltip
@@ -691,7 +691,7 @@ export function AIView({ sim }: { sim: SimulationState }) {
         <div className="chart-wrap">
           <ResponsiveContainer width="100%" height={190}>
             <BarChart data={probs} margin={{ top: 8, right: 16, bottom: 4, left: -18 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
               <XAxis dataKey="name" tick={CHART_AXIS_TICK} />
               <YAxis domain={[0, 1]} tick={CHART_AXIS_TICK} />
               <Tooltip

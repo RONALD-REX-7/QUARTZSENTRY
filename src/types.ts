@@ -13,12 +13,12 @@ export const STATES: Record<string, RiskState> = {
   CRITICAL:  { id: 3, text: 'CRITICAL',  cssVar: '--state-critical',  severity: 'Critical' },
 } as const;
 
-/** Canonical state-to-hex color map — single source of truth (audit #9) */
+/** Canonical state-to-color map - single source of truth */
 export const STATE_COLORS: Record<number, string> = {
-  0: '#22c55e',
-  1: '#eab308',
-  2: '#f97316',
-  3: '#ef4444',
+  0: 'var(--state-normal)',
+  1: 'var(--state-anomaly)',
+  2: 'var(--state-high-risk)',
+  3: 'var(--state-critical)',
 };
 
 /** State-id to CSS class for the status dot */
@@ -29,18 +29,19 @@ export const STATE_DOT_CLASS: Record<number, string> = {
   3: 'critical',
 };
 
-/** Shared Recharts tooltip content style — single source of truth (audit #8) */
+/** Shared Recharts tooltip content style - theme-aware single source of truth */
 export const CHART_TOOLTIP_STYLE: React.CSSProperties = {
-  background: '#1a1f2c',
-  border: '1px solid rgba(255,255,255,0.10)',
+  background: 'var(--chart-tooltip-bg)',
+  border: '1px solid var(--chart-tooltip-border)',
   borderRadius: 6,
   fontSize: 11,
   fontFamily: "'JetBrains Mono', monospace",
-  color: '#e2e8f0',
+  color: 'var(--chart-tooltip-text)',
+  boxShadow: 'var(--shadow-toast)',
 };
 
-/** Shared Recharts axis tick props — #8fa0b5 for WCAG AA 4.5:1+ contrast on dark surfaces */
-export const CHART_AXIS_TICK = { fontSize: 10, fill: '#8fa0b5' };
+/** Shared Recharts axis tick props - theme-aware WCAG AA contrast */
+export const CHART_AXIS_TICK = { fontSize: 10, fill: 'var(--chart-axis)' };
 
 // ─── Cell Telemetry ───────────────────────────────────────────────────────────
 export interface CellData {

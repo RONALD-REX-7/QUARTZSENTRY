@@ -1,49 +1,68 @@
-/* ═══════════════════════════════════════════════════════════════════════════
-   QUARTZSENTRY — Design System
-   Professional dark-theme engineering dashboard
+/* ===========================================================================
+   QUARTZSENTRY - Design System
+   Contemporary Light-Green Default Theme + Optional Dark Mode
    Thermal Runaway Early Warning Platform
-   ═══════════════════════════════════════════════════════════════════════════ */
+   =========================================================================== */
 
-/* ─── Fonts ───────────────────────────────────────────────────────────────── */
+/* --- Fonts ---------------------------------------------------------------- */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
-/* ─── Design Tokens ───────────────────────────────────────────────────────── */
-:root {
-  /* Surface hierarchy (dark) */
-  --bg-root:       #0b0e14;
-  --bg-sidebar:    #0f1219;
-  --bg-surface:    #141820;
-  --bg-elevated:   #1a1f2c;
-  --bg-hover:      #1e2435;
-  --bg-active:     #232a3a;
+/* --- Design Tokens (Light-Green Default) ---------------------------------- */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surface hierarchy (refined off-white + cool botanical neutrals) */
+  --bg-root:       #F7FAF7;
+  --bg-sidebar:    #EEF4EF;
+  --bg-surface:    #FFFFFF;
+  --bg-elevated:   #F3F8F4;
+  --bg-hover:      #E5EFE7;
+  --bg-active:     #D8F3DC;
 
   /* Borders */
-  --border-subtle:  rgba(255, 255, 255, 0.06);
-  --border-default: rgba(255, 255, 255, 0.08);
-  --border-strong:  rgba(255, 255, 255, 0.12);
+  --border-subtle:  rgba(15, 23, 42, 0.07);
+  --border-default: rgba(15, 23, 42, 0.12);
+  --border-strong:  rgba(15, 23, 42, 0.20);
 
-  /* Text — audit #7: raised --text-muted to #8fa0b5 for WCAG AA 4.5:1+ contrast on all dark surfaces */
-  --text-primary:   #e2e8f0;
-  --text-secondary: #94a3b8;
-  --text-muted:     #8fa0b5;
-  --text-inverse:   #0f1219;
+  /* Typography colors (WCAG AA 4.5:1+ verified on light surfaces) */
+  --text-primary:   #0F172A;
+  --text-secondary: #334155;
+  --text-muted:     #475569;
+  --text-inverse:   #FFFFFF;
 
-  /* Brand accent (indigo–blue) */
-  --accent-primary:    #6366f1;
-  --accent-primary-bg: rgba(99, 102, 241, 0.12);
-  --accent-secondary:  #3b82f6;
+  /* Brand accent (Light Green + Deep Forest Green for high contrast) */
+  --accent-primary:        #15803D;
+  --accent-primary-hover:  #166534;
+  --accent-light:          #22C55E;
+  --accent-primary-bg:     rgba(34, 197, 94, 0.12);
+  --accent-primary-border: rgba(22, 163, 74, 0.30);
+  --accent-secondary:      #0F766E;
+  --accent-badge-text:     #166534;
 
-  /* Risk state colors */
-  --state-normal:    #22c55e;
-  --state-anomaly:   #eab308;
-  --state-high-risk: #f97316;
-  --state-critical:  #ef4444;
+  /* Risk state colors (light-surface contrast tuned) */
+  --state-normal:    #15803D;
+  --state-anomaly:   #B45309;
+  --state-high-risk: #C2410C;
+  --state-critical:  #DC2626;
 
   /* Risk state backgrounds */
-  --state-normal-bg:    rgba(34, 197, 94, 0.10);
-  --state-anomaly-bg:   rgba(234, 179, 8, 0.10);
-  --state-high-risk-bg: rgba(249, 115, 22, 0.10);
-  --state-critical-bg:  rgba(239, 68, 68, 0.10);
+  --state-normal-bg:    rgba(22, 163, 74, 0.11);
+  --state-anomaly-bg:   rgba(217, 119, 6, 0.11);
+  --state-high-risk-bg: rgba(234, 88, 12, 0.11);
+  --state-critical-bg:  rgba(220, 38, 38, 0.10);
+
+  /* Charts & Overlays */
+  --chart-grid:           rgba(15, 23, 42, 0.08);
+  --chart-axis:           #475569;
+  --chart-ref-line:       #94A3B8;
+  --chart-tooltip-bg:     #FFFFFF;
+  --chart-tooltip-border: rgba(15, 23, 42, 0.14);
+  --chart-tooltip-text:   #0F172A;
+  --shadow-toast:         0 8px 24px rgba(15, 23, 42, 0.12);
+  --shadow-modal:         0 20px 44px rgba(15, 23, 42, 0.18);
+  --backdrop-modal:       rgba(15, 23, 42, 0.45);
+  --scrollbar-thumb-hover: rgba(15, 23, 42, 0.28);
 
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -59,8 +78,58 @@
   /* Transitions */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Focus ring — audit #6 */
+  /* Focus ring */
   --focus-ring: 0 0 0 2px var(--bg-root), 0 0 0 4px var(--accent-primary);
+}
+
+/* --- Optional Dark Theme --------------------------------------------------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-root:       #0B0E14;
+  --bg-sidebar:    #0F1219;
+  --bg-surface:    #141820;
+  --bg-elevated:   #1A1F2C;
+  --bg-hover:      #1E2435;
+  --bg-active:     #1E2F26;
+
+  --border-subtle:  rgba(255, 255, 255, 0.06);
+  --border-default: rgba(255, 255, 255, 0.09);
+  --border-strong:  rgba(255, 255, 255, 0.14);
+
+  --text-primary:   #E2E8F0;
+  --text-secondary: #94A3B8;
+  --text-muted:     #8FA0B5;
+  --text-inverse:   #0B0E14;
+
+  --accent-primary:        #22C55E;
+  --accent-primary-hover:  #16A34A;
+  --accent-light:          #4ADE80;
+  --accent-primary-bg:     rgba(34, 197, 94, 0.14);
+  --accent-primary-border: rgba(74, 222, 128, 0.30);
+  --accent-secondary:      #2DD4BF;
+  --accent-badge-text:     #86EFAC;
+
+  --state-normal:    #22C55E;
+  --state-anomaly:   #EAB308;
+  --state-high-risk: #F97316;
+  --state-critical:  #EF4444;
+
+  --state-normal-bg:    rgba(34, 197, 94, 0.10);
+  --state-anomaly-bg:   rgba(234, 179, 8, 0.10);
+  --state-high-risk-bg: rgba(249, 115, 22, 0.10);
+  --state-critical-bg:  rgba(239, 68, 68, 0.10);
+
+  --chart-grid:           rgba(255, 255, 255, 0.05);
+  --chart-axis:           #8FA0B5;
+  --chart-ref-line:       #64748B;
+  --chart-tooltip-bg:     #1A1F2C;
+  --chart-tooltip-border: rgba(255, 255, 255, 0.10);
+  --chart-tooltip-text:   #E2E8F0;
+  --shadow-toast:         0 8px 24px rgba(0, 0, 0, 0.42);
+  --shadow-modal:         0 20px 44px rgba(0, 0, 0, 0.62);
+  --backdrop-modal:       rgba(0, 0, 0, 0.72);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.22);
 }
 
 /* ─── Reset ───────────────────────────────────────────────────────────────── */
@@ -100,12 +169,12 @@ body {
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.18);
+  background: var(--scrollbar-thumb-hover);
 }
 /* Firefox */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255,255,255,0.12) transparent;
+  scrollbar-color: var(--border-strong) transparent;
 }
 
 /* ─── Skip link — audit #3 ────────────────────────────────────────────────── */
@@ -465,13 +534,13 @@ body {
 }
 
 .btn-primary {
-  background: #4f46e5;
-  border-color: #4f46e5;
-  color: white;
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--text-inverse);
 }
 .btn-primary:hover {
-  background: #4338ca;
-  border-color: #4338ca;
+  background: var(--accent-primary-hover);
+  border-color: var(--accent-primary-hover);
 }
 
 .btn-danger {
@@ -519,13 +588,13 @@ body {
   align-items: center;
   gap: 10px;
   padding: 10px 16px;
-  background: var(--bg-elevated);
+  background: var(--bg-surface);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
   font-size: 12px;
   font-weight: 500;
   color: var(--text-primary);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  box-shadow: var(--shadow-toast);
   pointer-events: auto;
   animation: toast-in 0.25s var(--ease-out);
   max-width: 360px;
@@ -670,10 +739,10 @@ body {
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.85);
+  color: #FFFFFF;
   transition: background-color 0.4s var(--ease-out), box-shadow 0.4s;
   position: relative;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-default);
   line-height: 1.3;
   cursor: default;
 }
@@ -712,7 +781,7 @@ body {
 
 .pipeline-node {
   background: var(--bg-surface);
-  border: 1px solid rgba(99, 102, 241, 0.25);
+  border: 1px solid var(--accent-primary-border);
   padding: 8px 14px;
   border-radius: var(--radius-sm);
   font-size: 11px;
@@ -858,22 +927,22 @@ body {
 
 .badge-low {
   background-color: var(--state-normal);
-  color: #0b0e14; /* 8.9:1 contrast (AAA) */
+  color: #FFFFFF;
 }
 
 .badge-medium {
   background-color: var(--state-anomaly);
-  color: #0b0e14; /* 9.2:1 contrast (AAA) */
+  color: #FFFFFF;
 }
 
 .badge-high {
   background-color: var(--state-high-risk);
-  color: #0b0e14; /* 6.0:1 contrast (AA) */
+  color: #FFFFFF;
 }
 
 .badge-critical {
-  background-color: #dc2626;
-  color: #ffffff; /* 4.8:1 contrast (AA) */
+  background-color: var(--state-critical);
+  color: #FFFFFF;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -1094,9 +1163,9 @@ body {
   font-weight: 700;
   letter-spacing: 0.6px;
   text-transform: uppercase;
-  background: rgba(99, 102, 241, 0.12);
-  color: #a5b4fc;
-  border: 1px solid rgba(99, 102, 241, 0.25);
+  background: var(--accent-primary-bg);
+  color: var(--accent-badge-text);
+  border: 1px solid var(--accent-primary-border);
 }
 
 .app-footer-meta {
@@ -1167,7 +1236,7 @@ body {
   font-weight: 600;
   color: var(--accent-primary);
   background: var(--accent-primary-bg);
-  border: 1px solid rgba(99, 102, 241, 0.25);
+  border: 1px solid var(--accent-primary-border);
   padding: 6px 14px;
   border-radius: var(--radius-sm);
   cursor: pointer;
@@ -1175,7 +1244,7 @@ body {
 }
 
 .legal-back-btn:hover {
-  background: rgba(99, 102, 241, 0.2);
+  background: var(--bg-active);
   border-color: var(--accent-primary);
 }
 
@@ -1280,7 +1349,7 @@ body {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.75);
+  background: var(--backdrop-modal);
   backdrop-filter: blur(4px);
   z-index: 100;
   display: flex;
@@ -1299,7 +1368,7 @@ body {
   max-height: 85vh;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+  box-shadow: var(--shadow-modal);
   animation: modal-scale-in 0.2s var(--ease-out);
 }
 

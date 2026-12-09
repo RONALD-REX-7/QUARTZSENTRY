@@ -5,7 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>QUARTZSENTRY — Thermal Runaway Shield | Student Engineering Prototype</title>
     <meta name="description" content="QUARTZSENTRY: Student engineering prototype demonstrating multimodal sensor fusion (EIS, acoustic, and gas analysis) for lithium-ion battery thermal runaway early warning research by Team METRYPHOR at S.A. Engineering College." />
+    <meta name="theme-color" content="#F7FAF7" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('qs_theme');
+          var theme = saved === 'dark' ? 'dark' : 'light';
+          document.documentElement.dataset.theme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B0E14' : '#F7FAF7');
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
